@@ -1,293 +1,180 @@
 # Maritime Fuel Efficiency Analysis
 
-**Portfolio Project by Mykhailo Busniak**  
-*Data Analyst | SQL • Python • Excel*
+**Author:** Mykhailo Busniak  
+**Project Type:** Data Analytics Portfolio Project  
+**Technologies:** SQL, Python, Excel
+## Overview
+This project analyzes fuel consumption data from a Panamax bulk carrier fleet to identify operational inefficiencies and cost reduction opportunities. The analysis covers 24 voyages spanning 12 months and 179,856 nautical miles.
+The primary finding: operational optimization could reduce annual fuel costs by $2.39 million (16.3% reduction) through data-driven decision-making.
+## Business Context
+Maritime shipping accounts for approximately 90% of global trade volume. Fuel costs represent 50-60% of vessel operating expenses, making even small efficiency improvements financially significant. This analysis examines the relationship between operational parameters (speed, weather, cargo load) and fuel consumption to identify optimization opportunities.
+## Data
+The dataset contains 24 voyage records with 34 attributes per voyage, including:
 
----
+- Voyage details: departure/arrival ports, dates, distances
+- Cargo information: type, weight, utilization percentage
+- Operational metrics: speed, weather conditions, voyage duration
+- Fuel consumption: total consumed, daily consumption, efficiency ratios
+- Engine performance: RPM, load percentage, temperatures
+- Financial data: fuel prices, total costs
 
-## 📊 Project Overview
+Data source: Synthetic dataset generated based on industry-standard fuel consumption models and 6 years of operational experience in marine engineering.
+## Methodology
+### Data Analysis Approach
+1. Database design and implementation (SQLite)
+2. Exploratory data analysis using SQL queries
+3. Statistical analysis of key variables
+4. Correlation analysis between operational factors and fuel efficiency
+5. Cost-benefit analysis of optimization scenarios
+6. Executive summary report generation
+### Key Metrics
+- Fuel efficiency: grams per ton-nautical mile (g/ton-nm)
+- Daily fuel consumption: metric tons per day (MT/day)
+- Fuel cost per voyage: USD
+- Cargo utilization: percentage of deadweight capacity
+## Key Findings
+### 1. Weather Impact
+Voyages conducted in "Very Rough" sea conditions consumed 22% more fuel compared to "Good" weather conditions. The analysis shows a clear correlation between sea state and fuel efficiency:
 
-This project analyzes fuel consumption efficiency for a Panamax bulk carrier fleet, identifying operational optimization opportunities that could save **$2.39 million annually (16.3% reduction)** through data-driven decision-making.
+- Good weather: 0.0019 g/ton-nm average
+- Moderate weather: 0.0018 g/ton-nm average
+- Rough weather: 0.0020 g/ton-nm average
+- Very Rough weather: 0.0022 g/ton-nm average
 
-### Key Highlights
-- **24 voyages** analyzed across 12 months (2024)
-- **179,856 nautical miles** sailed
-- **$14.66M** total fuel expenditure
-- **16.3% potential cost savings** identified
+Weather routing optimization represents a significant opportunity for cost reduction without sacrificing schedule reliability.
+### 2. Speed Optimization
+Vessels operating above 14 knots consumed 14% more fuel than those in the optimal speed range (13.5-14 knots). The relationship between speed and fuel consumption follows a cubic curve, meaning small speed reductions yield disproportionate fuel savings.
 
----
+Analysis by speed category:
+- Slow steaming (under 13.5 knots): 41.6 MT/day average consumption
+- Optimal speed (13.5-14 knots): 44.0 MT/day average consumption
+- High speed (over 14 knots): 47.4 MT/day average consumption
+### 3. Route Performance Variation
+Route efficiency analysis revealed significant variation:
+- Shanghai to Rotterdam route: 15% better than fleet average
+- Brazil to China routes: 8% below fleet average
+This variance suggests opportunities for route-specific optimization strategies and improved cargo planning on underperforming routes.
+### 4. Best Practice Identification
+The top-performing voyages (lowest fuel consumption per ton-nm) shared common characteristics:
+- Moderate or good weather conditions
+- Speed maintained between 13-13.5 knots
+- Cargo utilization above 90% of deadweight capacity
+- Engine load maintained at 80-85% of maximum continuous rating
 
-## 🎯 Business Problem
+These voyages achieved 0.0016-0.0017 g/ton-nm, representing the efficiency benchmark for the fleet.
+## Recommendations
+### Immediate Actions (0-3 months)
+**Slow Steaming Implementation**
+Reduce cruising speed to 13-13.5 knots on non-time-critical routes. This operational change requires no capital investment and can be implemented immediately.
+- Expected fuel reduction: 8-12%
+- Annual savings estimate: $1.17M - $1.76M
+- Implementation cost: minimal (crew training, schedule adjustments)
+### Medium-term Initiatives (3-6 months)
+**Weather Routing Software**
+Implement commercial weather routing software to optimize voyage planning based on forecasted sea conditions.
+- Expected fuel reduction: 3-5%
+- Annual savings estimate: $440K - $733K
+- Implementation cost: software licensing, integration
 
-Maritime shipping accounts for ~90% of global trade, with fuel costs representing 50-60% of vessel operating expenses. Small improvements in fuel efficiency can generate millions in annual savings while reducing environmental impact.
+**Cargo Utilization Optimization**
+Improve cargo booking and planning processes to target consistent utilization above 92% of deadweight capacity.
+- Expected fuel reduction: 2-4%
+- Annual savings estimate: $293K - $586K
+- Implementation cost: process redesign, planning tools
 
-**Research Question:** What operational factors most significantly impact fuel efficiency, and what data-driven recommendations can optimize performance?
+### Ongoing Optimization
+**Engine Performance Monitoring**
+Establish continuous monitoring program for engine performance parameters with automated alerts for deviations from optimal operating ranges.
+- Expected fuel reduction: 2-3%
+- Annual savings estimate: $293K - $440K
+- Implementation cost: monitoring system, crew training
 
----
+## Technical Implementation
+### Database Schema
+The analysis uses a relational database with a single normalized table containing all voyage attributes. The schema supports efficient querying for various analysis scenarios while maintaining data integrity.
+### SQL Analysis
+The project includes 15+ SQL queries covering:
+- Aggregate performance metrics across the fleet
+- Time-series analysis of monthly trends
+- Weather impact segmentation
+- Speed category comparisons
+- Route performance benchmarking
+- Cost savings calculations using CTEs and window functions
+### Data Visualization
+Three visualizations support the analysis:
+1. Four-panel dashboard showing weather impact, speed categories, monthly trends, and optimization opportunities
+2. Route performance comparison chart
+3. Efficiency distribution analysis with statistical overlays
+Visualizations follow established data visualization principles: minimal chart elements, strategic use of color, direct labeling, and focus on data clarity over decoration.
+## Results Summary
+**Total Potential Annual Savings: $2.39 million**
+Breakdown by initiative:
+- Slow steaming: $1.17M - $1.76M (49-74% of total)
+- Weather routing: $440K - $733K (18-31% of total)
+- Cargo optimization: $293K - $586K (12-25% of total)
+- Engine monitoring: $293K - $440K (12-18% of total)
 
-## 📁 Project Structure
+Savings percentage: 16.3% of current annual fuel expenditure
+These estimates are conservative and based on observed performance variations within the existing dataset. Actual results may vary based on implementation quality and external factors.
+## Project Structure
 
 ```
 maritime-fuel-analysis/
 ├── data/
-│   └── maritime_fuel_efficiency_data.csv          # Raw voyage data (24 records)
+│   └── maritime_fuel_efficiency_data.csv
 ├── sql/
-│   └── maritime_analysis_queries.sql              # Analysis queries
-├── database/
-│   └── maritime_fuel_analysis.db                  # SQLite database
+│   └── maritime_analysis_queries.sql
 ├── excel/
-│   └── maritime_analysis_results.xlsx             # Query results for dashboard
+│   └── maritime_analysis_results.xlsx
 ├── reports/
-│   └── Maritime_Fuel_Efficiency_Analysis_Report.docx  # Executive summary
-├── scripts/
-│   ├── generate_maritime_data.py                  # Data generation script
-│   └── load_and_analyze.py                        # Data loading & analysis
+│   └── Maritime_Fuel_Efficiency_Analysis_Report.docx
+├── visualizations/
+│   ├── maritime_analysis_dashboard.png
+│   ├── route_performance_comparison.png
+│   └── efficiency_distribution.png
 └── README.md
 ```
 
----
+## Tools and Technologies
 
-## 🔧 Technologies Used
+- **Database:** SQLite 3.x
+- **Query Language:** SQL (complex queries, JOINs, CTEs, window functions)
+- **Data Processing:** Python 3.x with pandas and numpy
+- **Visualization:** Python matplotlib and seaborn
+- **Reporting:** Microsoft Excel, Microsoft Word
+- **Version Control:** Git
 
-- **SQL (SQLite):** Data querying, aggregation, window functions, CTEs
-- **Python:** pandas, numpy (data generation & processing)
-- **Excel:** Pivot tables, dashboards, KPI visualization
-- **Tools:** VS Code, Git, Jupyter Notebook
+## Skills Demonstrated
 
----
+**Technical Analysis**
+- SQL database design and querying
+- Statistical analysis and correlation studies
+- Data cleaning and validation
+- Performance benchmarking
+- Cost-benefit analysis
 
-## 📈 Key Findings
+**Business Analysis**
+- Problem identification and scoping
+- Stakeholder communication through executive reports
+- Actionable recommendation development
+- ROI calculation and financial modeling
 
-### 1. Weather Impact Analysis
-- Voyages in **'Very Rough'** conditions consumed **22% more fuel** than 'Good' weather
-- Weather routing optimization could significantly reduce this penalty
+**Domain Knowledge**
+- Maritime operations and vessel performance
+- Fuel consumption modeling
+- Regulatory compliance frameworks (MARPOL, SOLAS)
+- International shipping routes and logistics
+## Background
 
-### 2. Speed Optimization
-- Vessels operating at **>14 knots** consumed **14% more fuel** than optimal speed (13.5-14 knots)
-- Slow steaming offers immediate savings potential
+This project combines 6 years of hands-on marine engineering experience with newly developed data analytics skills. During my time as a Marine Engineer, daily responsibilities included monitoring engine performance data, tracking fuel consumption metrics, and making data-driven operational decisions in real-time.
 
-### 3. Route Efficiency
-- **Shanghai-Rotterdam** route: **15% better** than average efficiency
-- **Brazil-China** routes: **8% below average**, indicating optimization opportunities
-
-### 4. Best Practices
-- Top 5 voyages achieved **0.0016-0.0017 g/ton-nm** through:
-  - Moderate weather conditions
-  - Optimal speed (13-13.5 knots)
-  - High cargo utilization (>90%)
-
----
-
-## 💡 Recommendations
-
-| Action | Impact | Timeline | Annual Savings |
-|--------|--------|----------|----------------|
-| Slow steaming (13-13.5 knots) | 8-12% fuel reduction | Immediate | $1.17M - $1.76M |
-| Weather routing software | 3-5% fuel reduction | 3 months | $440K - $733K |
-| Cargo utilization optimization | 2-4% fuel reduction | 6 months | $293K - $586K |
-| Engine performance monitoring | 2-3% fuel reduction | Ongoing | $293K - $440K |
-
-**Total Potential Savings: $2.39M/year (16.3%)**
-
----
-
-## 📊 SQL Analysis Highlights
-
-### Key Performance Indicators
-```sql
-SELECT 
-    COUNT(voyage_id) as total_voyages,
-    ROUND(SUM(total_fuel_consumed_mt), 2) as total_fuel_mt,
-    ROUND(AVG(fuel_per_ton_nm_g), 4) as avg_fuel_efficiency
-FROM voyages;
-```
-
-### Weather Impact Analysis
-```sql
-SELECT 
-    weather_condition,
-    COUNT(voyage_id) as voyages,
-    ROUND(AVG(fuel_per_ton_nm_g), 4) as avg_efficiency
-FROM voyages
-GROUP BY weather_condition
-ORDER BY avg_efficiency;
-```
-
-### Cost Savings Calculation
-```sql
-WITH efficiency_benchmark AS (
-    SELECT MIN(fuel_per_ton_nm_g) as best_efficiency
-    FROM voyages
-)
-SELECT 
-    ROUND(SUM(total_fuel_cost_usd) - 
-          (SUM(cargo_weight_mt * distance_nm * best_efficiency / 1000) * 
-           AVG(fuel_price_usd_per_mt)), 2) as potential_savings_usd
-FROM voyages, efficiency_benchmark;
-```
-
----
-
-## 📊 Data Schema
-
-### Voyages Table (34 columns)
-
-**Voyage Information:**
-- `voyage_id`, `vessel_name`, `departure_port`, `arrival_port`, `departure_date`, `arrival_date`
-
-**Cargo Details:**
-- `cargo_type`, `cargo_weight_mt`, `cargo_utilization_pct`
-
-**Performance Metrics:**
-- `distance_nm`, `avg_speed_knots`, `voyage_duration_days`
-
-**Fuel Consumption:**
-- `total_fuel_consumed_mt`, `daily_fuel_consumption_mt`, `fuel_per_nm_mt`, `fuel_per_ton_nm_g`
-
-**Engine Performance:**
-- `avg_engine_rpm`, `avg_engine_load_pct`, `exhaust_temp_celsius`, `fuel_temp_celsius`
-
-**Financial:**
-- `fuel_type`, `fuel_price_usd_per_mt`, `total_fuel_cost_usd`
-
-**Analysis:**
-- `weather_condition`, `efficiency_score`, `high_efficiency`, `low_efficiency`
-
----
-
-## 🚀 How to Run This Project
-
-### Prerequisites
-```bash
-# Python 3.8+
-pip install pandas numpy openpyxl
-
-# SQLite (usually pre-installed)
-sqlite3 --version
-```
-
-### Steps
-
-1. **Clone the repository**
-```bash
-git clone https://github.com/yourusername/maritime-fuel-analysis.git
-cd maritime-fuel-analysis
-```
-
-2. **Generate data**
-```bash
-python scripts/generate_maritime_data.py
-```
-
-3. **Load into database and run analysis**
-```bash
-python scripts/load_and_analyze.py
-```
-
-4. **Explore SQL queries**
-```bash
-sqlite3 database/maritime_fuel_analysis.db
-.read sql/maritime_analysis_queries.sql
-```
-
-5. **Open Excel dashboard**
-```bash
-open excel/maritime_analysis_results.xlsx
-# Create pivot tables and charts from query results
-```
-
----
-
-## 📚 Methodology
-
-### Data Generation
-- Created **realistic synthetic dataset** based on:
-  - 6 years of maritime engineering experience
-  - Industry-standard fuel consumption formulas
-  - Real-world operational constraints
-
-### Variables Considered
-- **Speed:** Cubic relationship with fuel consumption
-- **Weather:** 1.0x to 1.25x multiplier
-- **Cargo weight:** Linear impact on efficiency
-- **Engine load:** Optimal range 80-85% MCR
-- **Route distance:** Operational planning factor
-
-### Analysis Techniques
-- **Descriptive statistics:** Central tendency, variability
-- **Comparative analysis:** Weather, speed, routes
-- **Correlation analysis:** Speed vs consumption, load vs efficiency
-- **Optimization modeling:** Best-case benchmarking
-- **Cost-benefit analysis:** ROI calculations
-
----
-
-## 🎓 Skills Demonstrated
-
-### Technical Skills
-- ✅ **SQL:** Complex queries, JOINs, window functions, CTEs, aggregations
-- ✅ **Python:** Data manipulation (pandas), statistical analysis (numpy)
-- ✅ **Excel:** Pivot tables, dashboard design, data visualization
-- ✅ **Data Cleaning:** Handling missing values, outlier detection
-- ✅ **Statistical Analysis:** Descriptive stats, correlation analysis
-
-### Analytical Skills
-- ✅ **Problem-solving:** Identifying efficiency drivers
-- ✅ **Critical thinking:** Evaluating trade-offs (speed vs cost)
-- ✅ **Business acumen:** Translating findings to financial impact
-- ✅ **Communication:** Creating executive-ready reports
-
-### Domain Expertise
-- ✅ **Maritime operations:** 6 years hands-on experience
-- ✅ **Performance monitoring:** Real-time KPI tracking
-- ✅ **Regulatory compliance:** MARPOL, SOLAS standards
-- ✅ **Predictive maintenance:** Data-driven decision making
-
----
-
-## 📄 Deliverables
-
-1. **SQL Database:** 24-voyage dataset with 34 attributes
-2. **SQL Queries:** 15+ analysis queries covering KPIs, optimization, correlations
-3. **Excel Workbook:** 8 sheets with query results, pivot tables, charts
-4. **Executive Report:** 1-page DOCX with findings and recommendations
-5. **Documentation:** This comprehensive README
-
----
-
-## 🔮 Future Enhancements
-
-- **Real-time dashboard:** Power BI or Tableau visualization
-- **Predictive modeling:** Machine learning for fuel consumption forecasting
-- **Route optimization:** Algorithm for optimal speed/route selection
-- **API integration:** Live fuel price data
-- **Expanded dataset:** Multi-vessel fleet comparison
-
----
-
-## 📧 Contact
+The transition to business data analytics applies the same analytical methodology to different domains. The core skills remain consistent: identifying patterns in data, formulating hypotheses, testing assumptions, and translating findings into actionable recommendations.
+## Contact
 
 **Mykhailo Busniak**  
-Data Analyst | Transitioning from Marine Engineering to Business Analytics
+Data Analyst | London, United Kingdom
 
-- **Email:** busnyak41@gmail.com
-- **LinkedIn:** [linkedin.com/in/mykhailo-busniak-data-analyst](https://linkedin.com/in/mykhailo-busniak-data-analyst)
-- **Location:** London, United Kingdom
-
----
-
-## 📝 License
-
-This project is for portfolio demonstration purposes. Data is synthetically generated based on industry standards and does not represent actual vessel operations.
-
----
-
-## 🙏 Acknowledgments
-
-- **Maritime domain knowledge:** 6 years as Marine Engineer on Panamax bulk carriers
-- **Data analysis techniques:** DataCamp, Mode Analytics SQL courses
-- **Inspiration:** Real-world fuel optimization challenges in maritime industry
-
----
-
-**⭐ If you found this project interesting, please consider giving it a star!**
+Email: busnyak41@gmail.com  
+LinkedIn: [linkedin.com/in/mykhailo-busniak-data-analyst](https://linkedin.com/in/mykhailo-busniak-data-analyst)
+## License
+This project is for portfolio demonstration purposes. The dataset is synthetically generated based on industry standards and does not represent actual vessel operations.
